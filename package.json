@@ -1,0 +1,14 @@
+{
+  "name": "afghanistan-women-poster",
+  "version": "1.0.0",
+  "description": "Campaign Poster Studio - Voices of Afghanistan",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite --port 3000 --open",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voices of Afghanistan - Poster Creator</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>VOICES OF AFGHANISTAN</h1>
+      <span>Campaign Poster Creator</span>
+    </div>
+    <button class="btn-secondary" id="help-btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;">About / Help</button>
+  </header>
+
+  <main class="app-container">
+    <!-- LEFT PANEL: POSTER PREVIEW -->
+    <section class="preview-panel">
+      <div class="poster-frame" id="poster-frame">
+        <img src="classroom.jpg" alt="Afghan classroom" class="poster-image">
+        
+        <!-- Gradient overlay behind text -->
+        <div class="gradient-overlay pos-bottom" id="gradient-overlay"></div>
+        
+        <!-- Interactive content layer -->
+        <div class="poster-overlay-layer">
+          <div class="poster-content pos-bottom" id="poster-content">
+            <div class="text-container style-glass" id="text-container" style="font-family: var(--font-sans); font-size: 1.05rem;">
+              <p class="quote-text" id="quote-preview">
+                "Since claiming power, the Taliban have issued over 80 edicts, decrees and directives, directly impacting the lives of Afghan women. <span class="highlight-danger" id="highlight-part">Our lives have been destroyed</span>”
+              </p>
+              <p class="quote-author" id="author-preview">(Najila, Noor Women Teacher)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Campaign Footer -->
+        <div class="poster-footer" id="poster-footer-element">
+          SUPPORT AFGHAN WOMEN'S EDUCATION & HUMAN RIGHTS
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: CONTROL CONTROLS -->
+    <section class="control-panel">
+      <!-- Section: Quick Presets -->
+      <div class="panel-section">
+        <h2>Quick Presets</h2>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <select id="preset-select" style="background-color: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: var(--font-sans); font-size: 0.85rem; padding: 0.65rem; outline: none; cursor: pointer; width: 100%;">
+            <option value="custom">Custom (Current Options)</option>
+            <option value="classroom">Classroom — 2.2 million denied</option>
+            <option value="graduation">Graduation — Afghanistan ban</option>
+            <option value="whiteboard">Whiteboard — 8 in 10 excluded</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section: Background Image Upload -->
+      <div class="panel-section">
+        <h2>Background Image</h2>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <label for="image-upload" class="btn-secondary" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; text-align: center; width: 100%; font-size: 0.85rem; padding: 0.65rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            Upload Custom Image
+          </label>
+          <input type="file" id="image-upload" accept="image/*" style="display: none;">
+          <span id="image-filename" style="font-size: 0.7rem; color: var(--text-muted); text-align: center; word-break: break-all; font-style: italic;">Default: classroom.jpg</span>
+        </div>
+      </div>
+
+      <!-- Section: Image Adjustments -->
+      <div class="panel-section">
+        <h2>Image Adjustments</h2>
+        
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Horizontal Shift (X %)</span>
+            <span class="slider-val" id="shift-x-val">0%</span>
+          </div>
+          <input type="range" id="shift-x-slider" min="-100" max="100" step="1" value="0">
+        </div>
+
+        <div class="slider-group" style="margin-top: 0.5rem;">
+          <div class="slider-header">
+            <span>Vertical Shift (Y %)</span>
+            <span class="slider-val" id="shift-y-val">0%</span>
+          </div>
+          <input type="range" id="shift-y-slider" min="-100" max="100" step="1" value="0">
+        </div>
+
+        <div class="slider-group" style="margin-top: 0.5rem;">
+          <div class="slider-header">
+            <span>Scale / Zoom</span>
+            <span class="slider-val" id="zoom-val">1.00x</span>
+          </div>
+          <input type="range" id="zoom-slider" min="0.2" max="3" step="0.05" value="1">
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem;">
+          <input type="checkbox" id="fit-image-checkbox" style="accent-color: var(--accent-color); cursor: pointer;">
+          <label for="fit-image-checkbox" style="font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">Fit entire image (no cropping)</label>
+        </div>
+      </div>
+
+      <!-- Section: Output Dimensions -->
+      <div class="panel-section">
+        <h2>Output Dimensions</h2>
+        <div class="control-grid" id="size-preset-controls" style="grid-template-columns: 1fr; gap: 0.5rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <button class="control-btn active" data-preset="auto" style="font-size: 0.8rem; padding: 0.5rem;">Auto (Original)</button>
+            <button class="control-btn" data-preset="social" style="font-size: 0.8rem; padding: 0.5rem;">Social (1080×1350)</button>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;">
+            <button class="control-btn" data-preset="story" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">Story (9:16)</button>
+            <button class="control-btn" data-preset="print" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">Print (2:3)</button>
+            <button class="control-btn" data-preset="letter" style="font-size: 0.75rem; padding: 0.5rem 0.25rem;">US Letter</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Edit Quote Content -->
+      <div class="panel-section">
+        <h2>Content Editor</h2>
+        <div class="textarea-group">
+          <label for="quote-input">Quote Text</label>
+          <textarea id="quote-input" placeholder="Type quote here...">Since claiming power, the Taliban have issued over 80 edicts, decrees and directives, directly impacting the lives of Afghan women.Our lives have been destroyed</textarea>
+        </div>
+        <div class="textarea-group" style="margin-top: 0.5rem;">
+          <label for="highlight-input">Highlight Text (at the end of the quote)</label>
+          <input type="text" id="highlight-input" value="Our lives have been destroyed" style="background-color: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: var(--font-sans); font-size: 0.85rem; padding: 0.6rem; outline: none;" placeholder="Exact text to color differently...">
+        </div>
+        <div class="textarea-group" style="margin-top: 0.5rem;">
+          <label for="author-input">Attribution</label>
+          <textarea id="author-input" style="min-height: 45px;" placeholder="Type author/source here...">(Najila, Noor Women Teacher)</textarea>
+        </div>
+      </div>
+
+      <!-- Section 2: Layout Placement -->
+      <div class="panel-section">
+        <h2>Placement</h2>
+        <div class="control-grid" id="position-controls">
+          <button class="control-btn" data-pos="top">Top</button>
+          <button class="control-btn active" data-pos="bottom">Bottom</button>
+          <button class="control-btn" data-pos="center">Center</button>
+          <button class="control-btn" data-pos="left">Left Column</button>
+          <button class="control-btn" data-pos="right">Right Column</button>
+        </div>
+      </div>
+
+      <!-- Section 3: Backdrop Style -->
+      <div class="panel-section">
+        <h2>Backdrop Overlay Style</h2>
+        <div class="control-grid" id="style-controls" style="grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <button class="control-btn active" data-style="glass">Glass Card</button>
+          <button class="control-btn" data-style="gradient">Soft Gradient</button>
+          <button class="control-btn" data-style="minimal">Minimal / Shadow</button>
+          <button class="control-btn" data-style="split">Solid Bottom Card (Split)</button>
+        </div>
+      </div>
+
+      <!-- Section 4: Typography & Fine Tuning -->
+      <div class="panel-section">
+        <h2>Typography & Color</h2>
+        
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Font Style</span>
+          </div>
+          <div class="control-grid" id="font-controls">
+            <button class="control-btn active" data-font="sans">Strong Sans</button>
+            <button class="control-btn" data-font="serif">Classic Serif</button>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Text Size</span>
+            <span class="slider-val" id="text-size-val">1.05rem</span>
+          </div>
+          <input type="range" id="text-size-slider" min="0.8" max="1.5" step="0.05" value="1.05">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Overlay Opacity / Darkening</span>
+            <span class="slider-val" id="opacity-val">40%</span>
+          </div>
+          <input type="range" id="opacity-slider" min="10" max="95" step="5" value="40">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span>Highlight Tone</span>
+          </div>
+          <div class="control-grid" id="highlight-color-controls">
+            <button class="control-btn active" data-color="danger">Warning Red</button>
+            <button class="control-btn" data-color="accent">Gold/Amber</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Campaign Footer -->
+      <div class="panel-section">
+        <h2>Poster Footer</h2>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <input type="checkbox" id="footer-toggle" checked style="accent-color: var(--accent-color);">
+          <label for="footer-toggle" style="font-size: 0.85rem; color: var(--text-secondary); cursor: pointer;">Show Footer Tagline</label>
+        </div>
+        <div class="textarea-group" style="margin-top: 0.25rem;">
+          <input type="text" id="footer-text-input" value="SUPPORT AFGHAN WOMEN'S EDUCATION & HUMAN RIGHTS" style="background-color: rgba(0, 0, 0, 0.2); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: var(--font-sans); font-size: 0.85rem; padding: 0.6rem; outline: none;">
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; background: rgba(0,0,0,0.1); padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <label for="footer-color-input" style="font-size: 0.8rem; color: var(--text-secondary); cursor: pointer;">Footer Text Color</label>
+          <input type="color" id="footer-color-input" value="#ffffff" style="border: 1px solid var(--border-color); width: 32px; height: 24px; border-radius: 4px; cursor: pointer; background: transparent; padding: 0; outline: none;">
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn-primary" id="download-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Poster (High Res)
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- HELP MODAL -->
+  <div class="modal-overlay" id="help-modal">
+    <div class="modal-content">
+      <h3>About the Campaign Poster Studio</h3>
+      <p>
+        This utility is designed to help craft strong, respectful, and highly legible posters representing the testimonies of women in Afghanistan under the Taliban.
+      </p>
+      <p>
+        <strong>Key Design Features:</strong>
+      </p>
+      <ul>
+        <li><strong>Glassmorphic Card:</strong> Softly blurs the classroom scene behind the text block to maintain visual depth while guaranteeing maximum text contrast and legibility.</li>
+        <li><strong>Soft Gradient:</strong> Integrates a smooth, photographic dark vignette to anchor the text at the borders of the frame.</li>
+        <li><strong>Typography & Scale:</strong> Dynamically scale the text and choose between bold sans-serif or classic editorial serif typography to prevent "fighting" with the scene.</li>
+        <li><strong>High Resolution Export:</strong> Renders a crisp output using an HTML5 Canvas drawing pipeline at the original image's aspect ratio.</li>
+      </ul>
+      <button class="btn-primary" id="modal-close-btn" style="margin-top: 0.5rem; padding: 0.75rem;">Get Started</button>
+    </div>
+  </div>
+
+  <!-- Hidden canvas for high resolution rendering and export -->
+  <canvas id="export-canvas"></canvas>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
